@@ -1,0 +1,51 @@
+name "secure-voice-changer"
+description "Irreversible real-time voice anonymizer, vocoder, and DAG DSP rack for journalists and anonymous sources — bundles Audio Device Duplicator (virtual audio cable)"
+authors "Desktop-Tooling"
+copyright "Copyright (c) 2026, Desktop-Tooling"
+license "MIT"
+
+stringImportPaths "."
+sourcePaths "source"
+importPaths "source"
+
+dependency "secure-voice-changer:dsp" version="*"
+dependency "audio-device-duplicator:core" version="~>0.1.0"
+dependency "audio-device-duplicator:windows" version="~>0.1.0"
+dependency "prohelp" version="~>0.2.5"
+dependency "tgc" version="~>0.2.0"
+dependency "dui" version="~>0.1.6"
+dependency "dew" version="~>0.1.9"
+
+libs "ole32" "oleaut32" "uuid" "advapi32" "user32" "shell32" "kernel32" "avrt" platform="windows"
+
+configuration "application" {
+    targetType "executable"
+    targetPath "bin"
+    targetName "secure-voice-changer"
+    mainSourceFile "source/app.d"
+    versions "Tgc_default" "DewHeadless"
+}
+
+configuration "windowed" {
+    targetType "executable"
+    targetPath "bin"
+    targetName "secure-voice-changer-gui"
+    mainSourceFile "source/app.d"
+    versions "Tgc_default" "SvcWindowed"
+    subConfiguration "dew" "gpu"
+    dependency "glfw-d" version="~>1.1.2"
+    dependency "vello-d" version="~>0.1.4"
+    lflags "/SUBSYSTEM:WINDOWS" "/ENTRY:wmainCRTStartup" "/LIBPATH:$VELLO_BRIDGE_DIR" platform="windows"
+    libs "vello_bridge" "advapi32" "userenv" "ws2_32" "bcrypt" "ntdll" "kernel32" "shell32" "ole32" "oleaut32" "uuid" "comdlg32" "user32" "avrt" platform="windows"
+    lflags "-L$VELLO_BRIDGE_DIR" platform="posix"
+    libs "vello_bridge" "pthread" "dl" "m" platform="posix"
+}
+
+configuration "unittest" {
+    targetType "executable"
+    targetPath "bin"
+    mainSourceFile "source/app.d"
+    versions "Tgc_default" "DewHeadless" "SvcTest"
+}
+
+subPackage "./libs/dsp"

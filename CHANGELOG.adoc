@@ -1,0 +1,10 @@
+= Changelog
+:toclevels: 3
+
+== 2026-12-03
+
+=== Initial release (`v0.1.0`)
+
+* Built `secure-voice-changer:dsp` (`@nogc nothrow` ENF 50/60 Hz hum scrubber, room-reverb gate, prosody decorrelator, nonlinear bilinear-warped LPC vocoder, 20-band channel vocoder, broadcast limiter, educational `NaivePitchShiftNode`, live `auditGraphSecurity`, and PCM/float WAV processor).
+* Integrated `audio-device-duplicator:core` and `audio-device-duplicator:windows` (`~>0.1.0`) for zero-friction mic-to-virtual-cable routing with automatic sample-rate conversion and channel mixdown.
+* Shipped OpenShellOrg `prohelp` CLI (`help.sdl`), pure-D `tgc` + `dui` + `dew` + `vello-d` DAG rack GUI with live Anti-Reversibility Threat-Model banner, and both **Suite** (bundled Audio Device Duplicator) and **Solo** WiX v5 MSIs. See link:changelog-details/2026-12-03%20-%20initial-release.adoc[initial release details].

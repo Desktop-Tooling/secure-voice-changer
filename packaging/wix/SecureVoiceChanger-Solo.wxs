@@ -1,0 +1,46 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Secure Voice Changer (Solo)"
+    Manufacturer="Desktop-Tooling"
+    Version="0.1.0.0"
+    UpgradeCode="7B4C92E1-5D12-4F91-A301-84D1F5A20B02"
+    Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Secure Voice Changer is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="CompanyDir" Name="Desktop-Tooling">
+        <Directory Id="INSTALLDIR" Name="SecureVoiceChanger" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="Secure Voice Changer" />
+    </StandardDirectory>
+
+    <Feature Id="VoiceChangerSoloFeature" Title="Secure Voice Changer (Solo)" Level="1">
+      <ComponentGroupRef Id="SoloFiles" />
+    </Feature>
+
+    <ComponentGroup Id="SoloFiles" Directory="INSTALLDIR">
+      <Component Id="SoloCoreBinaries" Guid="62A8E101-1F2B-4C90-B002-12A3B4C5D601">
+        <File Id="SvcCliExe" Source="$(var.StageDir)\secure-voice-changer.exe" KeyPath="yes" />
+        <File Id="SvcGuiExe" Source="$(var.StageDir)\secure-voice-changer-gui.exe" />
+        <File Id="SvcVelloBridgeDll" Source="$(var.StageDir)\vello_bridge.dll" />
+        <File Id="SvcHelpSdl" Source="$(var.StageDir)\help.sdl" />
+      </Component>
+
+      <Component Id="SoloShortcuts" Directory="AppMenuFolder" Guid="62A8E101-1F2B-4C90-B002-12A3B4C5D602">
+        <Shortcut
+          Id="SvcStartShortcut"
+          Name="Secure Voice Changer"
+          Description="Irreversible voice anonymizer, vocoder, and DAG DSP rack"
+          Target="[INSTALLDIR]secure-voice-changer-gui.exe"
+          WorkingDirectory="INSTALLDIR" />
+        <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Desktop-Tooling\SecureVoiceChanger" Name="soloInstalled" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Package>
+</Wix>

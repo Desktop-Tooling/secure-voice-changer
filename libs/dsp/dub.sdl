@@ -1,0 +1,11 @@
+name "dsp"
+description "Irreversible @nogc real-time voice anonymization DSP DAG (ENF scrubber, room gate, prosody decorrelator, nonlinear LPC & 20-band channel vocoders, and security audit)"
+authors "Desktop-Tooling"
+copyright "Copyright (c) 2026, Desktop-Tooling"
+license "MIT"
+
+targetType "library"
+sourcePaths "source"
+importPaths "source"
+
+dependency "audio-device-duplicator:core" version="~>0.1.0"

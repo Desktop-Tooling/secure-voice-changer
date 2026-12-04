@@ -1,0 +1,11 @@
+= 2026-12-03
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Initial release (`v0.1.0`)
+
+Initial release of **Secure Voice Changer** (`Desktop-Tooling/secure-voice-changer`):
+
+* **Irreversible Vocoding (`svc.dsp`):** Nonlinear bilinear-warped LPC vocoder and 20-band channel vocoder that discard the original glottal residual and resynthesize from synthetic excitation + prosody decorrelation.
+* **Forensic Scrubbing & Auditing:** ENF 50/60 Hz harmonic notch scrubber, room-reverb gate, and live `auditGraphSecurity` scoring (`IRREVERSIBLE` vs `REVERSIBLE_WARNING`).
+* **Bundled Virtual Audio Cable:** Ships Audio Device Duplicator in the default `SecureVoiceChanger-Suite-0.1.0-x64.msi` installer alongside the standalone `SecureVoiceChanger-Solo-0.1.0-x64.msi`.

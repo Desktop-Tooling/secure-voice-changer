@@ -1,0 +1,17 @@
+{
+	"fileVersion": 1,
+	"versions": {
+		"audio-device-duplicator": "0.1.0",
+		"bindbc-loader": "1.1.5",
+		"bindbc-wgpu": "0.27.0",
+		"dew": "0.1.9",
+		"dui": "0.1.6",
+		"glfw-d": "1.1.2",
+		"prohelp": "0.2.5",
+		"sdlang-d": "0.10.6",
+		"taggedalgebraic": "0.11.24",
+		"tgc": "0.2.0",
+		"unit-threaded": "0.7.55",
+		"vello-d": "0.1.4"
+	}
+}

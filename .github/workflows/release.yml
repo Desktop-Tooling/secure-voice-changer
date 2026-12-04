@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    name: Windows x64 Suite & Solo MSIs
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build vello_bridge
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/dlang-supplemental/vello-d.git "$env:RUNNER_TEMP\vello-d"
+          cargo build --release --manifest-path "$env:RUNNER_TEMP\vello-d\vello_bridge\Cargo.toml"
+          echo "VELLO_BRIDGE_DIR=$env:RUNNER_TEMP\vello-d\vello_bridge\target\release" >> $env:GITHUB_ENV
+      - name: Build Audio Device Duplicator bundle dependency
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/Desktop-Tooling/audio-device-duplicator.git "$env:RUNNER_TEMP\add"
+          Push-Location "$env:RUNNER_TEMP\add"
+          dub build :apo --compiler=ldc2 --build=release
+          dub build --compiler=ldc2 --build=release
+          dub build -c windowed --compiler=ldc2 --build=release
+          Pop-Location
+      - name: Build Secure Voice Changer CLI & GUI
+        shell: pwsh
+        run: |
+          dub build --compiler=ldc2 --build=release
+          dub build -c windowed --compiler=ldc2 --build=release
+      - name: Stage Suite & Solo MSIs
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          .\scripts\stage-bundle.ps1 -DuplicatorRoot "$env:RUNNER_TEMP\add"
+          .\scripts\build-msi.ps1
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: secure-voice-changer-windows-x64
+          path: |
+            dist/*.msi
+            bin/secure-voice-changer.exe
+            bin/secure-voice-changer-gui.exe
+          retention-days: 30
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/*.msi
+            bin/secure-voice-changer.exe
+            bin/secure-voice-changer-gui.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

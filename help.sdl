@@ -1,0 +1,77 @@
+command "secure-voice-changer" {
+    title "Secure Voice Changer"
+    summary "Irreversible voice anonymizer, vocoder, and DAG DSP rack (bundles Audio Device Duplicator)"
+    description "Protects anonymous sources and journalists by discarding original glottal excitation and applying nonlinear vocal-tract warping, ENF mains-hum scrubbing, room-reverb gating, and prosody decorrelation — with live anti-reversibility auditing and bundled Audio Device Duplicator virtual cable routing."
+    homepage "https://desktop-tooling.github.io/secure-voice-changer"
+    docs "https://desktop-tooling.github.io/docs/secure-voice-changer/"
+    issues "https://github.com/Desktop-Tooling/secure-voice-changer/issues"
+
+    section "start" {
+        summary "Common commands to run first"
+        inline true
+        content "secure-voice-changer <command> [options]"
+
+        example "List built-in anonymization presets and security ratings" "secure-voice-changer presets --json"
+        example "Audit a preset for pitch-reversal or biometric leakage" "secure-voice-changer audit --preset journalist-shield --json"
+        example "Anonymize an interview WAV file offline" "secure-voice-changer process --in raw.wav --out anon.wav --preset journalist-shield"
+        example "Bridge live mic through DSP rack to Audio Device Duplicator" "secure-voice-changer live --from \"Microphone\" --to \"Cable Input\" --preset journalist-shield"
+        example "Check DSP, virtual cable, and bundled Audio Device Duplicator status" "secure-voice-changer doctor"
+    }
+
+    section "commands" {
+        summary "Subcommands"
+        inline true
+
+        section "presets" {
+            summary "List anonymization presets and their anti-reversibility ratings"
+            content "secure-voice-changer presets [--json]"
+
+            dominance "high" {
+                option "--json" "Output structured JSON preset definitions and audit scores"
+            }
+        }
+
+        section "audit" {
+            summary "Run anti-reversibility and biometric leakage audit on a preset or config"
+            content "secure-voice-changer audit [--preset <name>] [--json]"
+
+            dominance "high" {
+                option "--preset" "Preset name: journalist-shield, whistleblower-hard, studio-anon, pitch-down-demo"
+                option "--json" "Output structured JSON SecurityAuditReport"
+            }
+        }
+
+        section "process" {
+            summary "Process a PCM/IEEE-float WAV interview recording through the anonymization DAG"
+            content "secure-voice-changer process --in <input.wav> --out <output.wav> [options]"
+
+            dominance "high" {
+                option "--in" "Input WAV file path (16-bit PCM or 32-bit float)"
+                option "--out" "Output anonymized WAV file path"
+                option "--preset" "Preset name (default: journalist-shield)"
+                option "--json" "Emit acoustic verification & security audit JSON"
+            }
+        }
+
+        section "live" {
+            summary "Run real-time mic anonymization bridged to Audio Device Duplicator virtual cable"
+            content "secure-voice-changer live --from <match> --to <match> [options]"
+
+            dominance "high" {
+                option "--from" "Source microphone name, VID/PID, or GUID substring"
+                option "--to" "Target virtual cable / render endpoint (default: Audio Device Duplicator)"
+                option "--preset" "Preset name (default: journalist-shield)"
+                option "--seconds" "Stop automatically after N seconds (default: run until Ctrl+C)"
+            }
+        }
+
+        section "doctor" {
+            summary "Inspect DSP readiness, virtual cable pairing, and bundled Audio Device Duplicator"
+            content "secure-voice-changer doctor [--json]"
+
+            dominance "high" {
+                option "--json" "Output readiness report as JSON"
+            }
+        }
+    }
+}
