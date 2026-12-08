@@ -166,6 +166,12 @@ version (SvcWindowed)
         DuiApp app;
         app.theme.current = shieldStudioTokens();
         bindSvcStates(app, session);
+        session.essentials.onBeforeApplyUpdate = () @trusted {
+            bridge.stop();
+        };
+        session.essentials.onRequestQuit = () @trusted {
+            glfwSetWindowShouldClose(window, 1);
+        };
         app.init((ref UiBuilder ui) { return buildSvcRoot(session); }, gpu);
         app.theme.current = shieldStudioTokens();
 

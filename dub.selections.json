@@ -1,12 +1,13 @@
 {
 	"fileVersion": 1,
 	"versions": {
+		"app-essentials": {"version":"b2efb6c4157d5a69f3e7a8de5c2042338f1320aa","repository":"git+https://github.com/dev-centr/app-essentials.git"},
 		"assertions": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/assertions"},
 		"audio-device-duplicator": "0.1.0",
 		"bindbc-loader": "1.1.5",
 		"bindbc-wgpu": "0.27.0",
-		"dew": "0.1.9",
-		"dui": "0.1.6",
+		"dew": "0.1.10",
+		"dui": {"version":"777c98aa19dda213b0b528d3d377277ee61253df","repository":"git+https://github.com/dlang-supplemental/dui.git"},
 		"exception": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/exception"},
 		"from": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/from"},
 		"glfw-d": "1.1.2",

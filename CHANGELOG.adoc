@@ -1,6 +1,12 @@
 = Changelog
 :toclevels: 3
 
+== 2026-12-07
+
+=== Standardized Updates & Diagnostics settings
+
+* Integrated `app-essentials` and `dui.updates_diagnostics` with verified GitHub Release self-update (halting active audio bridge pre-apply), rotating diagnostics logs, redacted debug copy/dump export, external log openers, and `latest.json` release feed emission.
+
 == 2026-12-03
 
 === Initial release (`v0.1.0`)
