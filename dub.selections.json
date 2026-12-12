@@ -11,7 +11,7 @@
 		"exception": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/exception"},
 		"from": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/from"},
 		"glfw-d": "1.1.2",
-		"prohelp": "0.4.1",
+		"prohelp": "0.5.0",
 		"runner": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/runner"},
 		"sdlang-d": "0.10.6",
 		"taggedalgebraic": "0.11.24",
