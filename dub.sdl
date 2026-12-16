@@ -17,7 +17,7 @@ dependency "dui" repository="git+https://github.com/dlang-supplemental/dui.git" 
 dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="b2efb6c4157d5a69f3e7a8de5c2042338f1320aa"
 dependency "dew" version="~>0.1.9"
 
-libs "ole32" "oleaut32" "uuid" "advapi32" "user32" "shell32" "kernel32" "avrt" platform="windows"
+libs "ole32" "oleaut32" "uuid" "advapi32" "user32" "shell32" "kernel32" "avrt" "winhttp" platform="windows"
 
 configuration "application" {
     targetType "executable"
@@ -37,7 +37,7 @@ configuration "windowed" {
     dependency "glfw-d" version="~>1.1.2"
     dependency "vello-d" version="~>0.1.4"
     lflags "/SUBSYSTEM:WINDOWS" "/ENTRY:wmainCRTStartup" "/LIBPATH:$VELLO_BRIDGE_DIR" platform="windows"
-    libs "vello_bridge" "advapi32" "userenv" "ws2_32" "bcrypt" "ntdll" "kernel32" "shell32" "ole32" "oleaut32" "uuid" "comdlg32" "user32" "avrt" platform="windows"
+    libs "vello_bridge" "advapi32" "userenv" "ws2_32" "bcrypt" "ntdll" "kernel32" "shell32" "ole32" "oleaut32" "uuid" "comdlg32" "user32" "avrt" "winhttp" platform="windows"
     lflags "-L$VELLO_BRIDGE_DIR" platform="posix"
     libs "vello_bridge" "pthread" "dl" "m" platform="posix"
 }
