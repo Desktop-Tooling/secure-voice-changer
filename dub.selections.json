@@ -6,18 +6,18 @@
 		"audio-device-duplicator": "0.1.0",
 		"bindbc-loader": "1.1.5",
 		"bindbc-wgpu": "0.27.0",
-		"dew": "0.1.10",
+		"dew": "0.1.15",
 		"dui": {"version":"777c98aa19dda213b0b528d3d377277ee61253df","repository":"git+https://github.com/dlang-supplemental/dui.git"},
 		"exception": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/exception"},
 		"from": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/from"},
 		"glfw-d": "1.1.2",
-		"kdl": "0.2.0",
-		"prohelp": "0.7.0",
+		"kdl": "0.2.1",
+		"prohelp": "0.8.0",
 		"runner": {"path":"../../dev-centr/vibrato/unit-threaded/subpackages/runner"},
 		"sdlang-d": "0.10.6",
 		"taggedalgebraic": "0.11.24",
 		"tgc": "0.2.1",
 		"unit-threaded": "0.7.55",
-		"vello-d": "0.1.4"
+		"vello-d": "0.1.5"
 	}
 }

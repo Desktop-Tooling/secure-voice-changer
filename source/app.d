@@ -66,11 +66,6 @@ int main(string[] args)
     }
 
     auto helpCfg = InterceptConfig.fromContent(embeddedHelpKdl, "help.kdl");
-    if (args.length < 2)
-    {
-        intercept([args[0], "-help"], helpCfg);
-        return 0;
-    }
     auto helpResult = interceptHelp(args, helpCfg);
     if (helpResult.consumed)
         return helpResult.exitCode;
