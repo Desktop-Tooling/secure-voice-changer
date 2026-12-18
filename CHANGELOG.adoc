@@ -1,6 +1,8 @@
 = Changelog
 :toclevels: 3
 
+See also the link:https://desktop-tooling.github.io/docs/home/changelog/[Desktop Tooling Docs Hub Changelog].
+
 == 2026-12-18
 
 === Dependency & maintenance release (`v0.1.1`)
