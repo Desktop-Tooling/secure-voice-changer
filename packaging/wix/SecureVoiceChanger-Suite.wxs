@@ -34,7 +34,7 @@
         <File Id="SvcCliExe" Source="$(var.StageDir)\secure-voice-changer.exe" KeyPath="yes" />
         <File Id="SvcGuiExe" Source="$(var.StageDir)\secure-voice-changer-gui.exe" />
         <File Id="SvcVelloBridgeDll" Source="$(var.StageDir)\vello_bridge.dll" />
-        <File Id="SvcHelpSdl" Source="$(var.StageDir)\help.sdl" />
+        <File Id="SvcHelpKdl" Source="$(var.StageDir)\help.kdl" />
       </Component>
 
       <Component Id="SvcShortcuts" Directory="AppMenuFolder" Guid="62A8E101-1F2B-4C90-B001-12A3B4C5D602">
@@ -60,7 +60,7 @@
         <File Id="AddCliExe" Source="$(var.StageDir)\audio-device-duplicator.exe" KeyPath="yes" />
         <File Id="AddGuiExe" Source="$(var.StageDir)\audio-device-duplicator-gui.exe" />
         <File Id="AddApoDll" Source="$(var.StageDir)\add_apo.dll" />
-        <File Id="AddHelpSdl" Source="$(var.StageDir)\audio-device-duplicator.help.sdl" />
+        <File Id="AddHelpKdl" Source="$(var.StageDir)\audio-device-duplicator.help.kdl" />
       </Component>
 
       <Component Id="AddBundledDriver" Directory="DRIVERDIR" Guid="62A8E101-1F2B-4C90-B001-12A3B4C5D604">

@@ -9,7 +9,7 @@
 !/VERSION
 !/dub.sdl
 !/dub.selections.json
-!/help.sdl
+!/help.kdl
 !/changelog-details/
 !/changelog-details/**
 !/.github/

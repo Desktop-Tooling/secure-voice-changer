@@ -21,7 +21,7 @@ import add.win;
 import svc.dsp;
 import svc_ui;
 
-private immutable string embeddedHelpSdl = import("help.sdl");
+private immutable string embeddedHelpKdl = import("help.kdl");
 
 version (Windows)
 {
@@ -65,7 +65,7 @@ int main(string[] args)
             attachParentConsoleIfPresent();
     }
 
-    auto helpCfg = InterceptConfig.fromContent(embeddedHelpSdl, "help.sdl");
+    auto helpCfg = InterceptConfig.fromContent(embeddedHelpKdl, "help.kdl");
     if (args.length < 2)
     {
         intercept([args[0], "-help"], helpCfg);

@@ -23,7 +23,7 @@ $svcFiles = @(
     (Join-Path $repoRoot "bin\secure-voice-changer.exe"),
     (Join-Path $repoRoot "bin\secure-voice-changer-gui.exe"),
     (Join-Path $VelloBridgeDir "vello_bridge.dll"),
-    (Join-Path $repoRoot "help.sdl")
+    (Join-Path $repoRoot "help.kdl")
 )
 foreach ($f in $svcFiles) {
     if (-not (Test-Path $f)) { throw "Missing Secure Voice Changer artifact: $f" }
@@ -41,7 +41,7 @@ foreach ($f in $addFiles) {
     Copy-Item -Path $f -Destination $suiteStage -Force
 }
 
-Copy-Item -Path (Join-Path $addRoot "help.sdl") -Destination (Join-Path $suiteStage "audio-device-duplicator.help.sdl") -Force
+Copy-Item -Path (Join-Path $addRoot "help.kdl") -Destination (Join-Path $suiteStage "audio-device-duplicator.help.kdl") -Force
 Copy-Item -Path (Join-Path $addRoot "driver\AddVirtualCable.inf") -Destination (Join-Path $suiteStage "driver") -Force
 Copy-Item -Path (Join-Path $addRoot "driver\README.md") -Destination (Join-Path $suiteStage "driver") -Force
 
