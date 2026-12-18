@@ -1,7 +1,7 @@
 {
 	"fileVersion": 1,
 	"versions": {
-		"app-essentials": {"version":"b2efb6c4157d5a69f3e7a8de5c2042338f1320aa","repository":"git+https://github.com/dev-centr/app-essentials.git"},
+		"app-essentials": {"version":"74c87cc6bc6b69d1dab90468a38bf70cbfab9563","repository":"git+https://github.com/dev-centr/app-essentials.git"},
 		"audio-device-duplicator": "0.1.0",
 		"bindbc-loader": "1.1.5",
 		"bindbc-wgpu": "0.27.0",
