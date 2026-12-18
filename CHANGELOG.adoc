@@ -1,6 +1,12 @@
 = Changelog
 :toclevels: 3
 
+== 2026-12-18
+
+=== Dependency & maintenance release (`v0.1.1`)
+
+* Updated `dew` to `0.1.16` and `dui` to `0.1.15`.
+
 == 2026-12-12
 
 === prohelp 0.4.1
