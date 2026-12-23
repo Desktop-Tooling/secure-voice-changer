@@ -2,7 +2,7 @@
   <Package
     Name="Secure Voice Changer (with Audio Device Duplicator)"
     Manufacturer="Desktop-Tooling"
-    Version="0.1.1.0"
+    Version="0.1.2.0"
     UpgradeCode="7B4C92E1-5D12-4F91-A301-84D1F5A20B01"
     Scope="perMachine">
 

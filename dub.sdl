@@ -13,9 +13,9 @@ dependency "audio-device-duplicator:core" version="~>0.1.0"
 dependency "audio-device-duplicator:windows" version="~>0.1.0"
 dependency "prohelp" version="~>0.8.0"
 dependency "tgc" version="~>0.2.0"
-dependency "dui" repository="git+https://github.com/dlang-supplemental/dui.git" version="01f59bd827c2452ae96c3557d62538b4154b12e0"
+dependency "dui" version="~>0.1.23"
 dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="74c87cc6bc6b69d1dab90468a38bf70cbfab9563"
-dependency "dew" version="~>0.1.16"
+dependency "dew" version="~>0.1.23"
 
 libs "ole32" "oleaut32" "uuid" "advapi32" "user32" "shell32" "kernel32" "avrt" "winhttp" platform="windows"
 

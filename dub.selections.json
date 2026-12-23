@@ -2,18 +2,19 @@
 	"fileVersion": 1,
 	"versions": {
 		"app-essentials": {"version":"74c87cc6bc6b69d1dab90468a38bf70cbfab9563","repository":"git+https://github.com/dev-centr/app-essentials.git"},
-		"audio-device-duplicator": "0.1.0",
+		"audio-device-duplicator": "0.1.1",
 		"bindbc-loader": "1.1.5",
 		"bindbc-wgpu": "0.27.0",
-		"dew": "0.1.16",
-		"dui": {"version":"01f59bd827c2452ae96c3557d62538b4154b12e0","repository":"git+https://github.com/dlang-supplemental/dui.git"},
+		"dew": "0.1.23",
+		"dui": "0.1.23",
 		"glfw-d": "1.1.2",
 		"kdl": "0.2.1",
 		"prohelp": "0.8.0",
+		"protorpc": "0.1.1",
 		"sdlang-d": "0.10.6",
 		"taggedalgebraic": "0.11.24",
 		"tgc": "0.2.1",
 		"unit-threaded": "0.7.55",
-		"vello-d": "0.1.5"
+		"vello-d": "0.1.8"
 	}
 }

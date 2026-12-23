@@ -3,6 +3,12 @@
 
 See also the link:https://desktop-tooling.github.io/docs/home/changelog/[Desktop Tooling Docs Hub Changelog].
 
+== 2026-12-23
+
+=== Dependency & maintenance release (`v0.1.2`)
+
+* Updated `dew` and `dui` to registry `~>0.1.23`.
+
 == 2026-12-18
 
 === Dependency & maintenance release (`v0.1.1`)
