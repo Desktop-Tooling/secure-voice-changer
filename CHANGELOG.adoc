@@ -1,6 +1,12 @@
 = Changelog
 :toclevels: 3
 
+== 2027-01-01
+
+=== Depend on DUI 0.8.20
+
+* Bumped the DUI pin to `0.8.20` so app borders stay untinted by default.
+
 See also the link:https://desktop-tooling.github.io/docs/home/changelog/[Desktop Tooling Docs Hub Changelog].
 
 == 2026-12-31
